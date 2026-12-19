@@ -1,16 +1,21 @@
 /**
  * level: 'used' (used in project work) | 'developing' (actively building depth) | 'learning'
  * Keep these labels honest and aligned with the résumé and LinkedIn.
+ * Career order: Python/backend/software primary; data analyst secondary (no claims yet);
+ * AI/ML + GenAI specialization strengthens from Feb 2027.
  */
 export const skillGroups = [
   {
     title: 'Backend & software',
     items: [
       { name: 'Python', level: 'used' },
-      { name: 'FastAPI', level: 'developing' },
-      { name: 'Flask', level: 'developing' },
+      { name: 'FastAPI', level: 'used' },
+      { name: 'PostgreSQL', level: 'used' },
+      { name: 'SQLAlchemy', level: 'developing' },
       { name: 'REST APIs', level: 'developing' },
-      { name: 'PostgreSQL', level: 'developing' },
+      { name: 'pytest', level: 'developing' },
+      { name: 'Docker', level: 'developing' },
+      { name: 'GitHub Actions CI', level: 'developing' },
       { name: 'Git', level: 'used' },
       { name: 'GitHub', level: 'used' },
     ],
@@ -38,13 +43,12 @@ export const skillGroups = [
     title: 'Learning',
     items: [
       { name: 'SQL', level: 'learning' },
+      { name: 'Pandas', level: 'learning' },
       { name: 'scikit-learn', level: 'learning' },
       { name: 'RAG', level: 'learning' },
       { name: 'LLMs', level: 'learning' },
       { name: 'OpenCV', level: 'learning' },
       { name: 'DICOM', level: 'learning' },
-      { name: 'YOLO', level: 'learning' },
-      { name: 'AWS cloud fundamentals', level: 'learning' },
     ],
   },
 ]
@@ -56,5 +60,5 @@ export const levelLabel = {
 }
 
 export const marqueeItems = [
-  'Python', 'FastAPI', 'PostgreSQL', 'Machine learning', 'PyTorch', 'Flask', 'Git', 'REST APIs',
+  'Python', 'FastAPI', 'PostgreSQL', 'pytest', 'Docker', 'GitHub Actions', 'Machine learning', 'PyTorch', 'Git', 'REST APIs',
 ]

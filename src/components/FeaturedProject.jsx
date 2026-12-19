@@ -34,16 +34,19 @@ export default function FlagshipDetails() {
             </span>
           </p>
 
-          <p className="mt-6">
-            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <p className="mt-6 flex flex-wrap gap-3">
+            <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Live demo
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               View repository
               <ArrowUpRight size={16} aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </p>
-          <p className="label mt-4 normal-case tracking-normal">
-            No public demo. Model weights, datasets and case files are not published.
-          </p>
+          <p className="label mt-4 normal-case tracking-normal">{p.demoNote}</p>
         </div>
 
         <div className="space-y-10">

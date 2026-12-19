@@ -1,40 +1,43 @@
 /**
  * Featured project content. Statuses are deliberately conservative:
- * CT is the current model scope; MRI and X-ray are future expansion.
+ * Lean v1 (CT workflow) is complete and live as a synthetic-data demo;
+ * MRI and X-ray are future expansion.
  * Stage status values: 'implemented' | 'in-progress' | 'planned'
  */
 
 export const flagship = {
   id: 'medical',
-  title: 'Agentic Medical Image Analysis & Clinical Workflow Automation',
-  shortTitle: 'Agentic Medical Image Analysis',
+  title: 'Governed Medical Image Analysis & Workflow System',
+  shortTitle: 'Governed Medical Image Analysis',
   category: 'Python backend · Medical imaging',
   brief:
-    'A Python/FastAPI backend and governed workflow architecture for medical-image analysis. Current model scope: CT. MRI and X-ray are future expansion.',
-  tags: ['Python', 'FastAPI', 'PostgreSQL', 'PyTorch'],
-  status: 'Active development',
+    'Lean v1 complete: a live FastAPI + PostgreSQL CT workflow with guided UI, evidence verification, triage, human review, structured reporting, case history, and audit trail. Public demo uses synthetic data and a clearly labelled stub model.',
+  tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'pytest', 'PyTorch'],
+  status: 'Lean v1 complete · Live demo',
   scope:
-    'A research prototype that connects CT model tools to case management, evidence verification, human review, structured reporting, persistence, and audit structures. It is the working prototype behind a paper accepted at IEEE ICCSAI 2026.',
+    'A research prototype that connects CT model tools to case management, evidence verification, triage, human review, structured reporting, persistence, case history, and audit trail. It is the working prototype behind a paper accepted at IEEE ICCSAI 2026.',
   disclaimer:
-    'This is a research and engineering project in active development. It is not a clinically validated medical device, is not intended to diagnose patients or replace clinicians, and makes no claims about clinical accuracy, safety or regulatory compliance.',
+    'Research prototype only. It is not a clinically validated medical device, is not intended to diagnose patients or replace clinicians, and makes no claims about clinical accuracy, safety, or regulatory compliance. The public demo accepts synthetic or fully de-identified data only and uses a clearly labelled demo stub, not a real model prediction.',
   repo: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis',
-  demo: null,
+  demo: 'https://agentic-medical-ai-demo.onrender.com/app/',
+  demoNote:
+    'Live demo (synthetic data only, labelled stub model). Free-tier hosting may take about a minute to wake on first load.',
   docs: null,
   overview:
-    'I am building the engineering around medical-imaging models, not presenting a standalone classifier as a finished product. The current registered model scope is CT, with tools for intracranial haemorrhage detection, lung-nodule detection, multi-organ segmentation, pancreas/tumour segmentation, and whole-body CT segmentation. MRI and X-ray will be added later as separate modality-specific pipelines.',
+    'I built the engineering around medical-imaging models, not a standalone classifier presented as a finished product. Lean v1 is complete: create a named case, upload a CT DICOM series, run governed analysis, verify evidence, propose triage, generate a structured draft report, complete human review, and reopen the full history later. Current model scope is CT, with registered tools for intracranial haemorrhage detection, lung-nodule detection, multi-organ segmentation, pancreas/tumour segmentation, and whole-body CT segmentation. MRI and X-ray are future modality-specific pipelines.',
   problem:
-    'Medical-imaging workflows involve repetitive, time-sensitive steps: preparing studies, running analysis, checking outputs, recording evidence, and routing cases for review. I am exploring how much of that workflow can be structured in software while keeping a person in control of every decision.',
-  why: 'A model output is only useful if it is verifiable, traceable and fits an existing workflow. That makes the backend engineering around the model—verification, uncertainty handling, human review, persistence, and auditability—as important as the model itself.',
+    'Medical-imaging workflows involve repetitive, time-sensitive steps: preparing studies, running analysis, checking outputs, recording evidence, and routing cases for review. I explored how much of that workflow can be structured in software while keeping a person in control of every decision.',
+  why: 'A model output is only useful if it is verifiable, traceable and fits an existing workflow. That makes the backend engineering around the model—verification, uncertainty handling, triage, human review, persistence, and auditability—as important as the model itself.',
   users: [
     'Intended reader: a clinician or radiology team member reviewing results. This is an assumption, not a validated user study.',
-    'Intended workflow: a CT study comes in, is preprocessed and analysed by registered tools, is verified, and produces a structured report that a human reviews.',
+    'Implemented workflow: a CT study comes in, is validated and preprocessed, is analysed by the selected tool, is verified, receives a triage proposal, and produces a structured report that a human reviews before anything is final.',
   ],
   approach:
-    'A Python backend with FastAPI routes, an orchestrator, case state, task graph, tool registry, and safety contract. The repository includes CT preprocessing, PyTorch/MONAI model-workflow integration, evidence verification, human-review lifecycle, structured reporting, PostgreSQL persistence, audit structures, and automated regression/integration tests. Model weights, datasets, case files, and some external model code are kept outside the public repository, so a fresh clone cannot run every model-backed pathway end to end.',
+    'Python/FastAPI backend with a guided same-origin frontend, orchestrator, case state, task graph, tool registry, and safety contract. PostgreSQL persistence uses an 8-table schema (cases, evidence, verifications, triage, reports, human reviews, communications, audit events). Analysis writes evidence, verification, triage, draft report, pending review, and audit events in one transaction; repeat analysis returns 409 and a missing real model returns 503 with no partial records. Docker/Compose and GitHub Actions CI are included; an independent audit run of the suite at the guided-frontend merge collected 180 tests with 177 passing and 3 skipped (private real-weight tests). Synthetic/stub tests verify workflow plumbing, not trained-model accuracy. Model weights, datasets, case files, and some external model code stay outside the public repository.',
   decisions: [
     {
       t: 'CT first, other modalities later',
-      d: 'CT is the current scope. MRI and X-ray need separate preprocessing, models, verification, and evaluation, so they are future pipelines rather than claimed features.',
+      d: 'CT is the completed Lean v1 scope. MRI and X-ray need separate preprocessing, models, verification, and evaluation, so they are roadmap pipelines rather than claimed features.',
     },
     {
       t: 'Orchestration around models, not one big model',
@@ -42,32 +45,36 @@ export const flagship = {
     },
     {
       t: 'Verification and a safety contract before reporting',
-      d: 'Tool outputs become evidence objects that are checked before anything reaches a report.',
+      d: 'Tool outputs become evidence objects that are checked before anything reaches a report; unverified findings are labelled UNVERIFIED.',
     },
     {
-      t: 'Human review and audit trail as first-class features',
-      d: 'Outputs are decision support for a reviewer, never autonomous diagnosis, and workflow steps are recorded.',
+      t: 'Human review, triage approval, and audit trail as first-class features',
+      d: 'Triage is a workflow-urgency proposal requiring human approval, never autonomous diagnosis, and every governed step is recorded.',
+    },
+    {
+      t: 'Safe public demo by design',
+      d: 'The live demo rejects DICOM files carrying patient-identifying fields, caps uploads/cases, and labels its stub output, so the workflow can be shown publicly without real patient data or a fake accuracy claim.',
     },
   ],
   challenges: [
-    'No end-to-end clinical evaluation or validation yet. Reliability of the full workflow is still being evaluated.',
-    'Model-runtime integration and uncertainty handling are still being improved.',
-    'Weights, datasets, case files, and some external model code are not published, so a public demo is not possible without proper authorisation and safeguards.',
+    'No end-to-end clinical evaluation or validation. This is an engineering/research prototype, not a diagnostic system.',
+    'Real model weights and some external model code are not published, so the public demo uses a labelled stub; real-model inference is not exercised in public CI.',
+    'No user accounts yet: human review is enforced by the workflow, not by verified reviewer identity.',
     'MRI and X-ray cannot reuse the CT pipeline directly; each needs its own data handling, models, verification, and evaluation.',
   ],
   milestones: [
-    'Strengthen the CT workflow and API/test coverage',
-    'Improve model-runtime integration, evidence verification and uncertainty handling',
-    'Evaluate CT workflow reliability end to end',
-    'Expand to MRI, then X-ray, as separate validated pipelines',
+    'Tag Lean v1 and keep the live demo stable',
+    'Strengthen Python/DSA/SQL and interview readiness',
+    'Build a small plain backend API project (CRUD, auth, tests, deployment)',
+    'Expand to MRI, then X-ray, only as separate validated pipelines',
   ],
   modalities: [
     {
       id: 'ct',
       name: 'CT',
       full: 'Computed Tomography',
-      status: 'in-progress',
-      note: 'Current scope: registered CT tools for haemorrhage, lung nodule, multi-organ, pancreas/tumour, and whole-body segmentation, wrapped in the governed workflow.',
+      status: 'implemented',
+      note: 'Lean v1 complete and live: guided upload, governed analysis, verification, triage, report, human review, case history, and audit trail for CT.',
     },
     {
       id: 'mri',
@@ -87,12 +94,12 @@ export const flagship = {
   modalityNote:
     'Each modality has its own formats, preprocessing, models and evaluation needs, so they are developed as separate pipelines rather than one shared model.',
   stages: [
-    { id: 'input', label: 'CT input & preprocessing', note: 'CT-volume preprocessing components under active testing', status: 'implemented' },
+    { id: 'input', label: 'CT input & preprocessing', note: 'DICOM validation, PHI guard on demo, volume preprocessing', status: 'implemented' },
     { id: 'orchestrate', label: 'Backend orchestration', note: 'Case state, task graph, tool registry, safety contract', status: 'implemented' },
-    { id: 'infer', label: 'CT tool & model inference', note: 'Registered CT tools; runtime integration being improved', status: 'in-progress' },
-    { id: 'verify', label: 'Verification & safety', note: 'Evidence objects and safety checks; uncertainty handling in progress', status: 'in-progress' },
-    { id: 'results', label: 'Structured report', note: 'Implemented and covered by automated tests; being expanded', status: 'implemented' },
-    { id: 'review', label: 'Human review, persistence & audit', note: 'Review lifecycle, PostgreSQL persistence, and audit structures', status: 'in-progress' },
+    { id: 'infer', label: 'CT tool & model inference', note: 'Injectable ICH tool; public demo uses labelled stub', status: 'implemented' },
+    { id: 'verify', label: 'Verification, triage & safety', note: 'Evidence checks, deterministic triage proposal, human approval', status: 'implemented' },
+    { id: 'results', label: 'Structured report', note: 'Draft report with verified/unverified labelling', status: 'implemented' },
+    { id: 'review', label: 'Human review, history & audit', note: 'PostgreSQL persistence, case history search, audit trail', status: 'implemented' },
   ],
 }
 

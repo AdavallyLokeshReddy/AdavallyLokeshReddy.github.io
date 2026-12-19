@@ -16,10 +16,10 @@ const items = [
     category: flagship.category,
     summary: flagship.brief,
     tags: flagship.tags,
-    state: 'in-progress',
+    state: 'implemented',
     flowTitle: 'CT pipeline',
     flow: flagship.stages.map((st) => ({ t: st.label, s: st.status })),
-    flowNote: 'Status of each stage today. Not clinically validated.',
+    flowNote: 'Lean v1 complete. Live demo: synthetic data, labelled stub. Not clinically validated.',
   },
   ...projects,
 ]
