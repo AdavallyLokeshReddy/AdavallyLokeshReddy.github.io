@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="container-x flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-semibold">{profile.name}</p>
-          <p className="label mt-1 normal-case tracking-normal">© {new Date().getFullYear()} · Built with React and Framer Motion</p>
+          <p className="label mt-1 normal-case tracking-normal">© {new Date().getFullYear()} · Built with React and Framer Motion · Last updated Dec 2026</p>
         </div>
         <ul className="flex flex-wrap items-center gap-5">
           {links.map(([Icon, label, href, ext]) => (

@@ -224,11 +224,13 @@ html.has-custom-cursor select {
   nav a,
   footer a,
   #contact a,
-  #work a {
+  #work a,
+  #leadership a {
     min-height: 44px;
   }
   nav a,
-  footer a {
+  footer a,
+  #leadership a {
     display: inline-flex;
     align-items: center;
   }

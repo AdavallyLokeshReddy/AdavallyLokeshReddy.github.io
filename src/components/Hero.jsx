@@ -85,6 +85,11 @@ export default function Hero() {
           <motion.p className="label mt-8" {...rise(0.54)}>
             Open to SDE, Python & AI/ML internships · Full-time Jan–Jun 2027 · Relocation across India · Remote globally
           </motion.p>
+          <motion.p className="mt-4 text-sm text-muted" {...rise(0.58)}>
+            <a href="#education" onClick={(e) => go(e, 'education', reduce)} className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-fg hover:underline">
+              Co-author & sole presenter, IEEE ICCSAI 2026 (accepted, conference postponed)
+            </a>
+          </motion.p>
         </div>
 
         <motion.div className="mx-auto w-full max-w-[420px] lg:max-w-none lg:justify-self-end" {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.6, delay: 0.4 } })}>

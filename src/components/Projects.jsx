@@ -21,6 +21,8 @@ const items = [
     flow: flagship.stages.map((st) => ({ t: st.label, s: st.status })),
     flowNote: 'Lean v1 complete. Live demo: synthetic data, labelled stub. Not clinically validated.',
     demo: flagship.demo,
+    ci: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis/actions/workflows/tests.yml',
+    ciBadge: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis/actions/workflows/tests.yml/badge.svg?branch=main',
   },
   ...projects,
 ]
@@ -134,6 +136,11 @@ export default function Projects() {
                         <p className="label max-w-[16rem] normal-case tracking-normal md:text-right">
                           Synthetic data, labelled stub. Free host may take ~1 min to wake.
                         </p>
+                        {pr.ci && (
+                          <a href={pr.ci} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center" aria-label="Medical project CI tests status on GitHub Actions (opens in a new tab)">
+                            <img src={pr.ciBadge} alt="Tests passing" height="20" loading="lazy" />
+                          </a>
+                        )}
                       </>
                     )}
                     <button
