@@ -30,7 +30,6 @@ export const skillGroups = [
     items: [
       { name: 'Machine learning', level: 'used' },
       { name: 'PyTorch', level: 'developing' },
-      { name: 'scikit-learn', level: 'used' },
       { name: 'MONAI', level: 'developing' },
       { name: 'Model evaluation', level: 'learning' },
     ],
@@ -39,7 +38,7 @@ export const skillGroups = [
     title: 'Learning',
     items: [
       { name: 'SQL', level: 'learning' },
-      { name: 'Java', level: 'learning' },
+      { name: 'scikit-learn', level: 'learning' },
       { name: 'RAG', level: 'learning' },
       { name: 'LLMs', level: 'learning' },
       { name: 'OpenCV', level: 'learning' },
