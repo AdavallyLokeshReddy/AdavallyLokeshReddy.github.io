@@ -19,7 +19,7 @@ const items = [
     state: 'implemented',
     flowTitle: 'CT pipeline',
     flow: flagship.stages.map((st) => ({ t: st.label, s: st.status })),
-    flowNote: 'Lean v1 complete. Live demo: synthetic data, labelled stub. Not clinically validated.',
+    flowNote: 'Lean v1 complete. Live demo: real CT, identifiers auto-removed, labelled stub. Not clinically validated.',
     demo: flagship.demo,
     ci: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis/actions/workflows/tests.yml',
     ciBadge: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis/actions/workflows/tests.yml/badge.svg?branch=main',

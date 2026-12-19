@@ -80,7 +80,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p className="label mt-4 normal-case tracking-normal" {...rise(0.5)}>
-            Live demo uses synthetic data + labelled stub · free host may take ~1 min to wake
+            Live demo: real CT accepted, identifiers auto-removed, labelled stub · free host may take ~1 min to wake
           </motion.p>
           <motion.p className="label mt-8" {...rise(0.54)}>
             Open to SDE, Python & AI/ML internships · Full-time Jan–Jun 2027 · Relocation across India · Remote globally

@@ -1,6 +1,6 @@
 /**
  * Featured project content. Statuses are deliberately conservative:
- * Lean v1 (CT workflow) is complete and live as a synthetic-data demo;
+ * Lean v1 (CT workflow) is complete and live demo with auto-de-identification;
  * MRI and X-ray are future expansion.
  * Stage status values: 'implemented' | 'in-progress' | 'planned'
  */
@@ -11,22 +11,22 @@ export const flagship = {
   shortTitle: 'Governed Medical Image Analysis',
   category: 'Python backend · Medical imaging',
   brief:
-    'Lean v1 complete: a live FastAPI + PostgreSQL CT workflow with guided UI, evidence verification, triage, human review, structured reporting, case history, and audit trail. Public demo uses synthetic data and a clearly labelled stub model.',
+    'Lean v1 complete: a live FastAPI + PostgreSQL CT workflow with guided UI, evidence verification, triage, human review, structured reporting, case history, and audit trail. Public demo accepts real CT, auto-removes patient-identifying header fields before storage, and uses a clearly labelled stub model.',
   tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'pytest', 'PyTorch'],
   status: 'Lean v1 complete · Live demo',
   scope:
     'A research prototype that connects CT model tools to case management, evidence verification, triage, human review, structured reporting, persistence, case history, and audit trail. It is the working prototype behind a paper accepted at IEEE ICCSAI 2026.',
   disclaimer:
-    'Research prototype only. It is not a clinically validated medical device, is not intended to diagnose patients or replace clinicians, and makes no claims about clinical accuracy, safety, or regulatory compliance. The public demo accepts synthetic or fully de-identified data only and uses a clearly labelled demo stub, not a real model prediction.',
+    'Research prototype only. It is not a clinically validated medical device, is not intended to diagnose patients or replace clinicians, and makes no claims about clinical accuracy, safety, or regulatory compliance. The public demo accepts real CT and automatically removes patient-identifying DICOM header fields before storage (burned-in pixel text is not removed); it uses a clearly labelled demo stub, not a real model prediction.',
   repo: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis',
   demo: 'https://agentic-medical-ai-demo.onrender.com/app/',
   demoNote:
-    'Live demo (synthetic data only, labelled stub model). Free-tier hosting may take about a minute to wake on first load.',
+    'Live demo (real CT accepted, identifiers auto-removed, labelled stub model). Free-tier hosting may take about a minute to wake on first load.',
   screenshot: '/medical-demo-ui.svg',
   screenshotAlt:
-    'Guided CT workstation interface showing a synthetic demo case (CASE-0001) moving through create, upload, analyze, report, and human review steps, with evidence verification, a governed triage proposal pending human approval, and an audit trail. Public demo uses synthetic data and a labelled stub model; not a clinical system.',
+    'Real screenshot of the live guided CT workstation (CASE-0009, workflow complete) showing a de-identified CT series, draft report with UNVERIFIED labelled-stub observations, and evidence verification. Not a clinical system.',
   screenshotCaption:
-    'Guided workstation UI with a synthetic demo case (CASE-0001) and labelled stub model — no patient data, not a clinical system.',
+    'Live demo screenshot: de-identified CT (CASE-0009), workflow complete, labelled stub — not a clinical system.',
   docs: null,
   overview:
     'I built the engineering around medical-imaging models, not a standalone classifier presented as a finished product. Lean v1 is complete: create a named case, upload a CT DICOM series, run governed analysis, verify evidence, propose triage, generate a structured draft report, complete human review, and reopen the full history later. Current model scope is CT, with registered tools for intracranial haemorrhage detection, lung-nodule detection, multi-organ segmentation, pancreas/tumour segmentation, and whole-body CT segmentation. MRI and X-ray are future modality-specific pipelines.',
@@ -58,7 +58,7 @@ export const flagship = {
     },
     {
       t: 'Safe public demo by design',
-      d: 'The live demo rejects DICOM files carrying patient-identifying fields, caps uploads/cases, and labels its stub output, so the workflow can be shown publicly without real patient data or a fake accuracy claim.',
+      d: 'The live demo auto-removes patient-identifying DICOM header fields before storage, caps uploads/cases, and labels its stub output, so real CT can be tried publicly without storing identifiers or making a fake accuracy claim.',
     },
   ],
   challenges: [
@@ -99,7 +99,7 @@ export const flagship = {
   modalityNote:
     'Each modality has its own formats, preprocessing, models and evaluation needs, so they are developed as separate pipelines rather than one shared model.',
   stages: [
-    { id: 'input', label: 'CT input & preprocessing', note: 'DICOM validation, PHI guard on demo, volume preprocessing', status: 'implemented' },
+    { id: 'input', label: 'CT input & preprocessing', note: 'DICOM validation, auto-de-identification on demo, volume preprocessing', status: 'implemented' },
     { id: 'orchestrate', label: 'Backend orchestration', note: 'Case state, task graph, tool registry, safety contract', status: 'implemented' },
     { id: 'infer', label: 'CT tool & model inference', note: 'Injectable ICH tool; public demo uses labelled stub', status: 'implemented' },
     { id: 'verify', label: 'Verification, triage & safety', note: 'Evidence checks, deterministic triage proposal, human approval', status: 'implemented' },
