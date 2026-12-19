@@ -36,7 +36,7 @@ export const credentialGroups = [
     title: 'Research',
     items: [
       {
-        name: 'Agentic AI for Autonomous Medical Image Analysis and Clinical Workflow Management',
+        name: 'Governed Autonomy in Medical Imaging: A Safety-Contract Framework for Tool-Using Clinical AI',
         issuer: 'IEEE ICCSAI 2026 · Galgotias University, Greater Noida',
         date: 'Accepted · Conference postponed · Revised date awaited',
         note: 'Co-authored with G. Hariharan, Bachu Sai Jitesh and Ailneni Anirudh. Accepted for presentation at IEEE ICCSAI 2026. The conference, originally scheduled for 28–30 November 2026 at Galgotias University, Greater Noida, was postponed because of logistical issues; the revised date is awaited. A design proposal for a governed agentic imaging workflow, not a clinical trial or clinically validated system.',
