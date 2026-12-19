@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, Download, Mail } from 'lucide-react'
 import { Github, Linkedin } from '../ui/BrandIcons'
 import { profile } from '../../data/profile'
 import FadeIn from '../motion/FadeIn'
@@ -130,6 +130,12 @@ export default function Contact() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={profile.resume} download className="group inline-flex items-center gap-3 text-lg hover:text-accent">
+                  <Download size={20} aria-hidden="true" />
+                  Download résumé (PDF, one page)
+                </a>
+              </li>
             </ul>
           </FadeIn>
         </div>

@@ -1,7 +1,7 @@
 /**
  * level: 'used' (used in project work) | 'developing' (actively building depth) | 'learning'
  * Keep these labels honest and aligned with the résumé and LinkedIn.
- * Career order: Python/backend/software primary; data analyst secondary (no claims yet);
+ * Career order: Python/backend/software primary;
  * AI/ML + GenAI specialization strengthens from Feb 2027.
  */
 export const skillGroups = [

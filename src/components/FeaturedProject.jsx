@@ -47,6 +47,18 @@ export default function FlagshipDetails() {
             </a>
           </p>
           <p className="label mt-4 normal-case tracking-normal">{p.demoNote}</p>
+
+          <figure className="mt-8">
+            <img
+              src={p.screenshot}
+              alt={p.screenshotAlt}
+              width="1200"
+              height="760"
+              loading="lazy"
+              className="w-full rounded-lg border border-line"
+            />
+            <figcaption className="label mt-3 normal-case tracking-normal">{p.screenshotCaption}</figcaption>
+          </figure>
         </div>
 
         <div className="space-y-10">

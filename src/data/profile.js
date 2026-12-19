@@ -6,6 +6,7 @@ export const profile = {
   email: 'lokeshreddyadavalli@gmail.com',
   github: 'https://github.com/AdavallyLokeshReddy',
   linkedin: 'https://www.linkedin.com/in/lokeshreddyadavalli/',
+  resume: '/Adavally-Lokesh-Reddy-Resume.pdf',
 }
 
 export const navItems = [

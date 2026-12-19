@@ -22,6 +22,11 @@ export const flagship = {
   demo: 'https://agentic-medical-ai-demo.onrender.com/app/',
   demoNote:
     'Live demo (synthetic data only, labelled stub model). Free-tier hosting may take about a minute to wake on first load.',
+  screenshot: '/medical-demo-ui.svg',
+  screenshotAlt:
+    'Guided CT workstation interface showing a synthetic demo case (CASE-0001) moving through create, upload, analyze, report, and human review steps, with evidence verification, a governed triage proposal pending human approval, and an audit trail. Public demo uses synthetic data and a labelled stub model; not a clinical system.',
+  screenshotCaption:
+    'Guided workstation UI with a synthetic demo case (CASE-0001) and labelled stub model — no patient data, not a clinical system.',
   docs: null,
   overview:
     'I built the engineering around medical-imaging models, not a standalone classifier presented as a finished product. Lean v1 is complete: create a named case, upload a CT DICOM series, run governed analysis, verify evidence, propose triage, generate a structured draft report, complete human review, and reopen the full history later. Current model scope is CT, with registered tools for intracranial haemorrhage detection, lung-nodule detection, multi-organ segmentation, pancreas/tumour segmentation, and whole-body CT segmentation. MRI and X-ray are future modality-specific pipelines.',
@@ -33,7 +38,7 @@ export const flagship = {
     'Implemented workflow: a CT study comes in, is validated and preprocessed, is analysed by the selected tool, is verified, receives a triage proposal, and produces a structured report that a human reviews before anything is final.',
   ],
   approach:
-    'Python/FastAPI backend with a guided same-origin frontend, orchestrator, case state, task graph, tool registry, and safety contract. PostgreSQL persistence uses an 8-table schema (cases, evidence, verifications, triage, reports, human reviews, communications, audit events). Analysis writes evidence, verification, triage, draft report, pending review, and audit events in one transaction; repeat analysis returns 409 and a missing real model returns 503 with no partial records. Docker/Compose and GitHub Actions CI are included; an independent audit run of the suite at the guided-frontend merge collected 180 tests with 177 passing and 3 skipped (private real-weight tests). Synthetic/stub tests verify workflow plumbing, not trained-model accuracy. Model weights, datasets, case files, and some external model code stay outside the public repository.',
+    'Python/FastAPI backend with a guided same-origin frontend, orchestrator, case state, task graph, tool registry, and safety contract. PostgreSQL persistence uses an 8-table schema (cases, evidence, verifications, triage, reports, human reviews, communications, audit events). Analysis writes evidence, verification, triage, draft report, pending review, and audit events in one transaction; repeat analysis returns 409 and a missing real model returns 503 with no partial records. Docker/Compose and GitHub Actions CI are included; the full suite collects 189 tests with 186 passing and 3 skipped (private real-weight tests), corroborated by static count and a successful CI run on the same tree. The API exposes 17 routes over the 8-table schema. Synthetic/stub tests verify workflow plumbing, not trained-model accuracy. Model weights, datasets, case files, and some external model code stay outside the public repository.',
   decisions: [
     {
       t: 'CT first, other modalities later',

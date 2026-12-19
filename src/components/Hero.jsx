@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDownRight } from 'lucide-react'
+import { ArrowDownRight, Download } from 'lucide-react'
 import { ease } from './motion/FadeIn'
 import HeroVisual from './HeroVisual'
 import { profile } from '../data/profile'
@@ -62,6 +62,10 @@ export default function Hero() {
             <a href="#work" onClick={(e) => go(e, 'work', reduce)} className="btn btn-primary">
               <Roll>View project</Roll>
               <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
+            <a href={profile.resume} download className="btn btn-ghost">
+              <Roll>Download résumé</Roll>
+              <Download size={16} aria-hidden="true" />
             </a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               <Roll>GitHub</Roll>

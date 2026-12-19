@@ -5,7 +5,7 @@
  * Event roles are the owner's own statements. Public checks: the Guinness World Records entry and NEC 2025 (E-Cell, IIT Bombay).
  * Not independently verifiable (LinkedIn blocks automated reading): Navnirman 3.0 and Illuminate details, and every LinkedIn link.
  * Startup Odyssey details come from the owner's own event photo (banner: 13.10.2025, "An IE Club Initiative").
- * TODO(verify): confirm the organisation name (banners say "IE Club" / "Innovation and Entrepreneurship Club"; the owner says "IE Cell").
+ * Naming (owner-confirmed): the official name is IE Cell; events are run as a club, so banners read "IE Club" / "Innovation and Entrepreneurship Club".
  */
 export const leadership = {
   organisation: 'IE Cell',
@@ -71,7 +71,7 @@ export const leadership = {
       name: 'Startup Odyssey',
       subtitle: '13 Oct 2025 · Malla Reddy University',
       role: 'Event Lead',
-      description: 'I led Startup Odyssey, an entrepreneurship event at Malla Reddy University run as an IE Cell initiative.',
+      description: 'I led Startup Odyssey, an entrepreneurship event at Malla Reddy University run by IE Cell (events run as IE Club).',
       links: [{ label: 'LinkedIn post', url: 'https://lnkd.in/p/d5i7x4RX' }],
     },
     {
