@@ -3,7 +3,7 @@ export const profile = {
   shortName: 'Lokesh Reddy',
   monogram: 'LR',
   location: 'Hyderabad, India',
-  email: 'adavallylokeshreddy@gmail.com',
+  email: 'lokeshreddyadavalli@gmail.com',
   github: 'https://github.com/AdavallyLokeshReddy',
   linkedin: 'https://www.linkedin.com/in/lokeshreddyadavalli/',
 }
