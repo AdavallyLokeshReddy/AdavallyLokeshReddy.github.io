@@ -1,37 +1,41 @@
 /**
- * Project content. Statuses and descriptions are deliberately conservative.
- * Update them as soon as you can verify more. `repo` / `demo` stay null until a real URL exists.
+ * Featured project content. Statuses are deliberately conservative:
+ * CT is the current model scope; MRI and X-ray are future expansion.
  * Stage status values: 'implemented' | 'in-progress' | 'planned'
  */
 
 export const flagship = {
   id: 'medical',
-  title: 'Agentic AI for Multimodal Medical Image Analysis & Clinical Workflow Automation',
+  title: 'Agentic Medical Image Analysis & Clinical Workflow Automation',
   shortTitle: 'Agentic Medical Image Analysis',
-  category: 'Medical imaging · Agentic AI',
+  category: 'Python backend · Medical imaging',
   brief:
-    'An agentic system that coordinates tools, verifies evidence and keeps a human reviewer in control. Current focus: non-contrast head CT, with MRI in development and X-ray planned.',
-  tags: ['Python', 'PyTorch', 'MONAI', 'FastAPI'],
+    'A Python/FastAPI backend and governed workflow architecture for medical-image analysis. Current model scope: CT. MRI and X-ray are future expansion.',
+  tags: ['Python', 'FastAPI', 'PostgreSQL', 'PyTorch'],
   status: 'Active development',
   scope:
-    'An AI-assisted system for medical image analysis and clinical workflow automation. The current focus is non-contrast head CT, with MRI support in development and X-ray planned. It is the working prototype behind a paper accepted at IEEE ICCSAI 2026.',
+    'A research prototype that connects CT model tools to case management, evidence verification, human review, structured reporting, persistence, and audit structures. It is the working prototype behind a paper accepted at IEEE ICCSAI 2026.',
   disclaimer:
     'This is a research and engineering project in active development. It is not a clinically validated medical device, is not intended to diagnose patients or replace clinicians, and makes no claims about clinical accuracy, safety or regulatory compliance.',
   repo: 'https://github.com/AdavallyLokeshReddy/agentic-medical-image-analysis',
   demo: null,
   docs: null,
   overview:
-    'I am not building a standalone classifier. I am building a governed, agentic architecture around medical imaging models: an orchestrator that coordinates tools, checks their evidence, passes uncertain cases to a human reviewer and keeps an audit trail. The longer-term aim is to cover CT, MRI and X-ray through separate, modality-specific pipelines. For now the focus is non-contrast head CT; MRI and X-ray work has started and is in development.',
+    'I am building the engineering around medical-imaging models, not presenting a standalone classifier as a finished product. The current registered model scope is CT, with tools for intracranial haemorrhage detection, lung-nodule detection, multi-organ segmentation, pancreas/tumour segmentation, and whole-body CT segmentation. MRI and X-ray will be added later as separate modality-specific pipelines.',
   problem:
-    'Head CT triage involves repetitive, time-sensitive steps: preparing images, running analysis, checking the results and routing them. I am exploring how much of that workflow can be structured in software while keeping a person in control of every decision.',
-  why: 'A model output is only useful if it is verifiable, traceable and fits an existing workflow. That makes the engineering around the model (verification, uncertainty handling, human review, auditability) as important as the model itself.',
+    'Medical-imaging workflows involve repetitive, time-sensitive steps: preparing studies, running analysis, checking outputs, recording evidence, and routing cases for review. I am exploring how much of that workflow can be structured in software while keeping a person in control of every decision.',
+  why: 'A model output is only useful if it is verifiable, traceable and fits an existing workflow. That makes the backend engineering around the model—verification, uncertainty handling, human review, persistence, and auditability—as important as the model itself.',
   users: [
     'Intended reader: a clinician or radiology team member reviewing results. This is an assumption, not a validated user study.',
-    'Intended workflow: a study comes in, is preprocessed and analysed by registered tools, is verified, and produces a structured report that a human reviews.',
+    'Intended workflow: a CT study comes in, is preprocessed and analysed by registered tools, is verified, and produces a structured report that a human reviews.',
   ],
   approach:
-    'A Python backend with an orchestrator, case state, task graph, tool registry and safety contract. Imaging uses DICOM and CT-volume preprocessing with PyTorch and MONAI model workflows, a FastAPI layer, database persistence with audit structures, and Pytest regression and integration tests. Model weights, datasets and case files are kept outside the repository.',
+    'A Python backend with FastAPI routes, an orchestrator, case state, task graph, tool registry, and safety contract. The repository includes CT preprocessing, PyTorch/MONAI model-workflow integration, evidence verification, human-review lifecycle, structured reporting, PostgreSQL persistence, audit structures, and automated regression/integration tests. Model weights, datasets, case files, and some external model code are kept outside the public repository, so a fresh clone cannot run every model-backed pathway end to end.',
   decisions: [
+    {
+      t: 'CT first, other modalities later',
+      d: 'CT is the current scope. MRI and X-ray need separate preprocessing, models, verification, and evaluation, so they are future pipelines rather than claimed features.',
+    },
     {
       t: 'Orchestration around models, not one big model',
       d: 'Each tool has a clear contract, so stages can be tested, swapped and audited independently.',
@@ -42,75 +46,55 @@ export const flagship = {
     },
     {
       t: 'Human review and audit trail as first-class features',
-      d: 'Outputs are decision support for a reviewer, never autonomous diagnosis, and every step is recorded.',
-    },
-    {
-      t: 'Structured reports over free text',
-      d: 'Typed, traceable output is easier to audit and to integrate with other systems.',
+      d: 'Outputs are decision support for a reviewer, never autonomous diagnosis, and workflow steps are recorded.',
     },
   ],
   challenges: [
-    'No end-to-end evaluation or clinical validation yet. Reliability of the full workflow is still being evaluated.',
+    'No end-to-end clinical evaluation or validation yet. Reliability of the full workflow is still being evaluated.',
     'Model-runtime integration and uncertainty handling are still being improved.',
-    'Deciding how far autonomous tool execution can go under safety constraints.',
-    'Handling different modalities: CT, MRI and X-ray (planned) differ in format, preprocessing and evaluation, so the CT pipeline cannot simply be reused.',
-    'Weights, datasets and case files are not published, so a public demo is not possible without proper authorisation and safeguards.',
+    'Weights, datasets, case files, and some external model code are not published, so a public demo is not possible without proper authorisation and safeguards.',
+    'MRI and X-ray cannot reuse the CT pipeline directly; each needs its own data handling, models, verification, and evaluation.',
   ],
   milestones: [
-    'Strengthen the non-contrast head CT workflow',
+    'Strengthen the CT workflow and API/test coverage',
     'Improve model-runtime integration, evidence verification and uncertainty handling',
-    'Continue developing MRI-specific processing and plan X-ray support',
-    'Evaluate each modality workflow independently, then end-to-end reliability',
+    'Evaluate CT workflow reliability end to end',
+    'Expand to MRI, then X-ray, as separate validated pipelines',
   ],
-  // CT is the current focus; MRI is in development; X-ray is planned (no X-ray code in the repository as of the Oct 2026 audit).
   modalities: [
-    { id: 'ct', name: 'CT', full: 'Computed Tomography', status: 'in-progress', note: 'Current focus: non-contrast head CT. Preprocessing and orchestration are under active testing; model-runtime integration is still being improved.' },
-    { id: 'mri', name: 'MRI', full: 'Magnetic Resonance Imaging', status: 'in-progress', note: 'Started and in development. No validated MRI pipeline or evaluation yet.' },
-    { id: 'xray', name: 'X-ray', full: 'Radiography', status: 'planned', note: 'Planned. There is no X-ray code in the repository yet.' },
+    {
+      id: 'ct',
+      name: 'CT',
+      full: 'Computed Tomography',
+      status: 'in-progress',
+      note: 'Current scope: registered CT tools for haemorrhage, lung nodule, multi-organ, pancreas/tumour, and whole-body segmentation, wrapped in the governed workflow.',
+    },
+    {
+      id: 'mri',
+      name: 'MRI',
+      full: 'Magnetic Resonance Imaging',
+      status: 'planned',
+      note: 'Future expansion. Experimental MRI code exists in the repository, but MRI is not presented as a validated or completed pipeline.',
+    },
+    {
+      id: 'xray',
+      name: 'X-ray',
+      full: 'Radiography',
+      status: 'planned',
+      note: 'Future expansion. No X-ray pipeline is claimed today.',
+    },
   ],
   modalityNote:
     'Each modality has its own formats, preprocessing, models and evaluation needs, so they are developed as separate pipelines rather than one shared model.',
-  // Statuses follow the repository README ("implemented / under active testing" vs "in progress").
   stages: [
-    { id: 'input', label: 'CT input & preprocessing', note: 'DICOM / CT-volume preprocessing. Under active testing', status: 'implemented' },
-    { id: 'orchestrate', label: 'Agent orchestration', note: 'Case state, task graph, tool registry. Covered by automated tests that run in CI', status: 'implemented' },
-    { id: 'infer', label: 'Tool & model inference', note: 'MONAI workflows; runtime integration being improved', status: 'in-progress' },
-    { id: 'verify', label: 'Verification & safety', note: 'Evidence objects, safety contract. Uncertainty handling in progress', status: 'in-progress' },
+    { id: 'input', label: 'CT input & preprocessing', note: 'CT-volume preprocessing components under active testing', status: 'implemented' },
+    { id: 'orchestrate', label: 'Backend orchestration', note: 'Case state, task graph, tool registry, safety contract', status: 'implemented' },
+    { id: 'infer', label: 'CT tool & model inference', note: 'Registered CT tools; runtime integration being improved', status: 'in-progress' },
+    { id: 'verify', label: 'Verification & safety', note: 'Evidence objects and safety checks; uncertainty handling in progress', status: 'in-progress' },
     { id: 'results', label: 'Structured report', note: 'Implemented and covered by automated tests; being expanded', status: 'implemented' },
-    { id: 'review', label: 'Human review & audit', note: 'Review lifecycle and audit trail are tested against PostgreSQL; workflows being expanded', status: 'in-progress' },
+    { id: 'review', label: 'Human review, persistence & audit', note: 'Review lifecycle, PostgreSQL persistence, and audit structures', status: 'in-progress' },
   ],
 }
 
-export const projects = [
-  {
-    id: 'rag',
-    title: 'RAG Question-Answering Bot',
-    category: 'GenAI · Retrieval',
-    summary: 'A question-answering bot that finds the relevant passages in a set of documents and uses them to write its answer.',
-    tags: ['OpenAI', 'Pinecone', 'RAG'],
-    status: 'Built',
-    flowTitle: 'How it answers',
-    flow: [{ t: 'A question comes in' }, { t: 'Relevant passages are retrieved (Pinecone)' }, { t: 'An OpenAI model writes the answer' }],
-    flowNote: 'Built around a notebook in the repository.',
-    // TODO(verify): add the document source (e.g. a university handbook) and whether LangChain was used.
-    detail:
-      'A retrieval-augmented question-answering bot built around a notebook in the repository, using OpenAI and Pinecone.',
-    repo: 'https://github.com/AdavallyLokeshReddy/RAG',
-    demo: null,
-  },
-  {
-    id: 'bill',
-    title: 'Fake Bill Detection',
-    category: 'Classical ML',
-    summary: 'A Flask app that classifies a banknote as genuine or fake from six physical measurements.',
-    tags: ['Python', 'scikit-learn', 'Flask'],
-    status: 'Built',
-    flowTitle: 'How it decides',
-    flow: [{ t: 'Six measurements entered in a form' }, { t: 'Inputs validated' }, { t: 'Saved model predicts' }, { t: 'Shows Genuine or Fake' }],
-    flowNote: 'No accuracy figures are claimed.',
-    detail:
-      'A trained classifier is saved with joblib and loaded by a small Flask app. A form takes six numeric measurements (diagonal, left and right height, lower and upper margin, length), validates them, and returns "Genuine" or "Fake". The repository includes the training notebook. I have not published evaluation figures, so none are claimed here.',
-    repo: 'https://github.com/AdavallyLokeshReddy/Fake_bill',
-    demo: null,
-  },
-]
+// Older projects were intentionally removed so the portfolio stays focused on current work.
+export const projects = []

@@ -38,8 +38,8 @@ export const credentialGroups = [
       {
         name: 'Agentic AI for Autonomous Medical Image Analysis and Clinical Workflow Management',
         issuer: 'IEEE ICCSAI 2026 · Galgotias University, Greater Noida',
-        date: 'Accepted · 28–30 Nov 2026',
-        note: 'Co-authored with G. Hariharan, Bachu Sai Jitesh and Ailneni Anirudh. A design proposal for a governed agentic imaging workflow, not a clinical trial. Accepted for in-person presentation. The camera-ready version has been submitted; the paper is not yet published.',
+        date: 'Accepted · Conference postponed · Revised date awaited',
+        note: 'Co-authored with G. Hariharan, Bachu Sai Jitesh and Ailneni Anirudh. Accepted for presentation at IEEE ICCSAI 2026. The conference, originally scheduled for 28–30 November 2026 at Galgotias University, Greater Noida, was postponed because of logistical issues; the revised date is awaited. A design proposal for a governed agentic imaging workflow, not a clinical trial or clinically validated system.',
       },
       {
         name: 'Hawk’Eye',
@@ -77,7 +77,7 @@ export const credentialGroups = [
     items: [
       {
         name: 'Google Student Ambassador Program',
-        issuer: 'Google Student Ambassador Program',
+        issuer: 'Google',
         date: 'Dec 2025',
         note: 'Certificate of Participation, for active participation and collaboration in the programme.',
       },

@@ -20,22 +20,22 @@ export const leadership = {
   strengths: [
     {
       title: 'Planning and follow-through',
-      text: 'I planned entrepreneurship events and stayed with them until the day itself, including the small details that keep a schedule from slipping.',
+      text: 'I led and coordinated entrepreneurship initiatives from planning to execution, including schedules, communication, and the small details that keep an event from slipping.',
       from: 'Startup Odyssey · Illuminate',
     },
     {
-      title: 'Working with a team',
-      text: 'As Joint Secretary and then President of IE Cell, and as main student coordinator for Navnirman 3.0, I helped split the work between student teams and keep everyone on the same plan.',
+      title: 'Leading student teams',
+      text: 'As Joint Secretary and then President of IE Cell, and as main student coordinator for Navnirman 3.0, I coordinated responsibilities across student teams and kept everyone aligned on one plan.',
       from: 'IE Cell · Navnirman 3.0',
     },
     {
-      title: 'Talking to people',
-      text: 'I dealt with participants and other teams directly, and I was part of the team that represented my university at NEC 2025 at IIT Bombay. Public speaking is something I am still improving.',
+      title: 'Communication and representation',
+      text: 'I worked directly with participants, partner teams, and event stakeholders, and represented my university at NEC 2025 at IIT Bombay, where our team secured Rank 47 in the Advanced Track.',
       from: 'NEC 2025 · Agentic AI Hackathon',
     },
     {
-      title: 'Starting things',
-      text: 'I like helping an idea for a startup or entrepreneurship activity become something that actually happens, not just something we talked about.',
+      title: 'Turning ideas into events',
+      text: 'I help startup and entrepreneurship ideas become real initiatives with owners, timelines, and follow-through—not just discussions.',
       from: 'IE Cell initiatives',
     },
   ],
@@ -71,7 +71,7 @@ export const leadership = {
       name: 'Startup Odyssey',
       subtitle: '13 Oct 2025 · Malla Reddy University',
       role: 'Event Lead',
-      description: 'I led Startup Odyssey, an entrepreneurship event at Malla Reddy University run as an IE Club initiative.',
+      description: 'I led Startup Odyssey, an entrepreneurship event at Malla Reddy University run as an IE Cell initiative.',
       links: [{ label: 'LinkedIn post', url: 'https://lnkd.in/p/d5i7x4RX' }],
     },
     {

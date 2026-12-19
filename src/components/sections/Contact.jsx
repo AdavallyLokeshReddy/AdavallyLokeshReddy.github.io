@@ -100,11 +100,12 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-24 md:py-36">
       <div className="container-x grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
         <div>
-          <SectionHeading id="contact-title" index="07" kicker="Contact" title="Have a meaningful problem to solve?" />
+          <SectionHeading id="contact-title" index="07" kicker="Contact" title="Let’s talk about the role." />
           <FadeIn className="-mt-4 space-y-8">
             <p className="max-w-md text-lg text-muted">
-              I’m looking for AI/ML and software internships or entry-level roles, and I’m glad to talk about projects,
-              collaboration or feedback on my work.
+              I’m looking for Python backend and software engineering internships first, with AI/ML roles as a parallel
+              track. I’m available full-time from January to June 2027. Based in Hyderabad, open to relocation anywhere
+              in India and remote work globally.
             </p>
             <ul className="space-y-3">
               {[

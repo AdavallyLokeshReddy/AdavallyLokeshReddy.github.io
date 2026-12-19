@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDownRight } from 'lucide-react'
 import { ease } from './motion/FadeIn'
 import HeroVisual from './HeroVisual'
+import { profile } from '../data/profile'
 import Roll from './ui/Roll'
 
 function go(e, id, reduce) {
@@ -37,38 +38,41 @@ export default function Hero() {
         <div>
           <motion.p className="label mb-8 flex flex-wrap items-center gap-x-3 gap-y-2" {...rise(0.03)}>
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            AI/ML engineering student · Hyderabad
+            Final-year B.Tech AI/ML · Hyderabad
           </motion.p>
 
           <h1 id="hero-title" className="text-display font-semibold lg:text-[clamp(4rem,8.2vw,7.25rem)]">
             <span className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
               <motion.span className="block" {...line(0.1)}>
-                Beyond models.
+                Python backend
               </motion.span>
             </span>
             <span className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
               <motion.span className="block text-accent" {...line(0.2)}>
-                Into systems.
+                for AI systems.
               </motion.span>
             </span>
           </h1>
 
           <motion.p className="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl" {...rise(0.38)}>
-            I build intelligent systems that connect machine learning, computer vision, and practical software.
+            I build Python APIs and backend workflows for machine-learning systems, with verification, auditability, and human review built in.
           </motion.p>
 
-          <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row" {...rise(0.46)}>
+          <motion.div className="mt-10 flex flex-col flex-wrap gap-3 sm:flex-row" {...rise(0.46)}>
             <a href="#work" onClick={(e) => go(e, 'work', reduce)} className="btn btn-primary">
-              <Roll>Explore my work</Roll>
+              <Roll>View project</Roll>
               <ArrowDownRight size={16} aria-hidden="true" />
             </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <Roll>GitHub</Roll>
+            </a>
             <a href="#contact" onClick={(e) => go(e, 'contact', reduce)} className="btn btn-ghost">
-              <Roll>Get in touch</Roll>
+              <Roll>Contact</Roll>
             </a>
           </motion.div>
 
           <motion.p className="label mt-8" {...rise(0.54)}>
-            Open to AI/ML internships · B.Tech 2027
+            Open to software & AI/ML internships · Full-time Jan–Jun 2027 · Relocation across India · Remote globally
           </motion.p>
         </div>
 
