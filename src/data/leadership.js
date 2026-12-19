@@ -51,7 +51,6 @@ export const leadership = {
         'I was a student coordinator for the hackathon run by Google Developer Groups Hyderabad at Malla Reddy University. The event set a Guinness World Record at the time for the most participants in an agentic AI hackathon (2,089); the record has since been broken. The record belonged to the event as a whole; my part was coordinating on the student side.',
       links: [
         { label: 'LinkedIn post', url: 'https://lnkd.in/p/dTPr9VdG' },
-        { label: 'Guinness World Records entry', url: 'https://www.guinnessworldrecords.com/world-records/778051-most-participants-in-an-agentic-ai-hackathon' },
       ],
     },
     {
