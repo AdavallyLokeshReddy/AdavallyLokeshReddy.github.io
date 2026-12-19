@@ -103,8 +103,7 @@ export default function Contact() {
           <SectionHeading id="contact-title" index="07" kicker="Contact" title="Let’s talk about the role." />
           <FadeIn className="-mt-4 space-y-8">
             <p className="max-w-md text-lg text-muted">
-              I’m looking for Python backend and software engineering internships first, with AI/ML roles as a parallel
-              track. I’m available full-time from January to June 2027. Based in Hyderabad, open to relocation anywhere
+              I’m looking for SDE, Python and AI/ML internships, with backend development as a core skill. I’m available full-time from January to June 2027. Based in Hyderabad, open to relocation anywhere
               in India and remote work globally.
             </p>
             <ul className="space-y-3">

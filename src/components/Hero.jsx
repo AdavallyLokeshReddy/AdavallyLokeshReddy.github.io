@@ -38,24 +38,24 @@ export default function Hero() {
         <div>
           <motion.p className="label mb-8 flex flex-wrap items-center gap-x-3 gap-y-2" {...rise(0.03)}>
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Final-year B.Tech AI/ML · Hyderabad
+            Final-year B.Tech AI/ML · Hyderabad · Open to SDE / Python / AI-ML internships
           </motion.p>
 
           <h1 id="hero-title" className="text-display font-semibold lg:text-[clamp(4rem,8.2vw,7.25rem)]">
             <span className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
               <motion.span className="block" {...line(0.1)}>
-                Python backend
+                Software Developer
               </motion.span>
             </span>
             <span className="block overflow-hidden whitespace-nowrap pb-[0.08em]">
               <motion.span className="block text-accent" {...line(0.2)}>
-                for AI systems.
+                (Python / AI-ML)
               </motion.span>
             </span>
           </h1>
 
           <motion.p className="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl" {...rise(0.38)}>
-            I build Python APIs and backend workflows for machine-learning systems, with verification, auditability, and human review built in.
+            I build software with Python — APIs, databases and backend workflows for machine-learning systems, with verification, auditability, and human review built in.
           </motion.p>
 
           <motion.div className="mt-10 flex flex-col flex-wrap gap-3 sm:flex-row" {...rise(0.46)}>
@@ -76,7 +76,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p className="label mt-8" {...rise(0.54)}>
-            Open to software & AI/ML internships · Full-time Jan–Jun 2027 · Relocation across India · Remote globally
+            Open to SDE, Python & AI/ML internships · Full-time Jan–Jun 2027 · Relocation across India · Remote globally
           </motion.p>
         </div>
 

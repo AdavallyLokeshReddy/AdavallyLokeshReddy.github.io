@@ -2,6 +2,8 @@ export const profile = {
   name: 'Adavally Lokesh Reddy',
   shortName: 'Lokesh Reddy',
   monogram: 'LR',
+  headline: 'Software Developer (Python / AI-ML)',
+  supportingLine: 'Final-year B.Tech AI/ML, open to SDE, Python and AI/ML internships, Jan–Jun 2027',
   location: 'Hyderabad, India',
   email: 'lokeshreddyadavalli@gmail.com',
   github: 'https://github.com/AdavallyLokeshReddy',
