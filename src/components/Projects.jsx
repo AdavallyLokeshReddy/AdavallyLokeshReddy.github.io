@@ -20,6 +20,7 @@ const items = [
     flowTitle: 'CT pipeline',
     flow: flagship.stages.map((st) => ({ t: st.label, s: st.status })),
     flowNote: 'Lean v1 complete. Live demo: synthetic data, labelled stub. Not clinically validated.',
+    demo: flagship.demo,
   },
   ...projects,
 ]
@@ -123,6 +124,18 @@ export default function Projects() {
 
                   <div className="flex flex-col items-start gap-5 md:col-span-4 md:items-end lg:col-span-3">
                     <Status status={pr.state ?? 'implemented'} />
+                    {pr.demo && (
+                      <>
+                        <a href={pr.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[44px] !px-5">
+                          Live demo
+                          <ArrowUpRight size={16} aria-hidden="true" />
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                        <p className="label max-w-[16rem] normal-case tracking-normal md:text-right">
+                          Synthetic data, labelled stub. Free host may take ~1 min to wake.
+                        </p>
+                      </>
+                    )}
                     <button
                       type="button"
                       aria-expanded={expanded}
@@ -160,7 +173,7 @@ export default function Projects() {
                             href={pr.repo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm text-accent underline-offset-4 hover:underline"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-accent underline-offset-4 hover:underline"
                           >
                             View repository
                             <ArrowUpRight size={14} aria-hidden="true" />

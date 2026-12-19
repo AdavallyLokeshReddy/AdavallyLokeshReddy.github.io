@@ -15,7 +15,7 @@ function Marquee() {
   const group = (hidden) => (
     <ul className="marquee-group" aria-hidden={hidden || undefined}>
       {marqueeItems.map((m) => (
-        <li key={m} className="whitespace-nowrap text-4xl font-semibold tracking-tight text-muted/60 md:text-6xl">
+        <li key={m} className="whitespace-nowrap text-4xl font-semibold tracking-tight text-fg/70 md:text-6xl">
           {m}
         </li>
       ))}

@@ -218,3 +218,18 @@ html.has-custom-cursor select {
     transition: none;
   }
 }
+
+/* Mobile tap targets: at least 44px tall for standalone links/buttons */
+@media (max-width: 767px) {
+  nav a,
+  footer a,
+  #contact a,
+  #work a {
+    min-height: 44px;
+  }
+  nav a,
+  footer a {
+    display: inline-flex;
+    align-items: center;
+  }
+}

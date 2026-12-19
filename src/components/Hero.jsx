@@ -63,6 +63,10 @@ export default function Hero() {
               <Roll>View project</Roll>
               <ArrowDownRight size={16} aria-hidden="true" />
             </a>
+            <a href="https://agentic-medical-ai-demo.onrender.com/app/" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <Roll>Live demo</Roll>
+              <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
             <a href={profile.resume} download className="btn btn-ghost">
               <Roll>Download résumé</Roll>
               <Download size={16} aria-hidden="true" />
@@ -75,6 +79,9 @@ export default function Hero() {
             </a>
           </motion.div>
 
+          <motion.p className="label mt-4 normal-case tracking-normal" {...rise(0.5)}>
+            Live demo uses synthetic data + labelled stub · free host may take ~1 min to wake
+          </motion.p>
           <motion.p className="label mt-8" {...rise(0.54)}>
             Open to SDE, Python & AI/ML internships · Full-time Jan–Jun 2027 · Relocation across India · Remote globally
           </motion.p>

@@ -48,7 +48,7 @@ export const credentialGroups = [
         name: 'Hawk’Eye',
         issuer: 'International Journal of Progressive Research in Engineering Management and Science (IJPREMS)',
         date: 'Nov 2024',
-        note: 'Short paper describing the design of an assistive object and face recognition application. Co-authored; published in Vol. 4, Issue 11, pp. 1014–1016. DOI 10.58257/IJPREMS36558.',
+        note: 'Design paper only — the system described was not built. Short paper describing the design of an assistive object and face recognition application. Co-authored; published in Vol. 4, Issue 11, pp. 1014–1016. DOI 10.58257/IJPREMS36558.',
       },
     ],
   },
@@ -56,7 +56,7 @@ export const credentialGroups = [
     title: 'Technical courses',
     items: [
       {
-        name: 'AWS Cloud Practitioner Essentials',
+        name: 'AWS Cloud Practitioner Essentials (course completion)',
         issuer: 'AWS Training & Certification',
         date: 'Mar 2026',
         note: 'Course completion certificate. An introduction to AWS cloud fundamentals.',
